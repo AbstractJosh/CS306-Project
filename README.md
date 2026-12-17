@@ -64,7 +64,9 @@ When a form is sent, `app.py` checks every field first. If something is wrong, t
 
 You need Python 3.11 or newer, MySQL Server 8 and MongoDB Community Server, with both servers running. Tested on Windows 11 with Python 3.14, MySQL 8.0 and MongoDB 9.0.
 
-Open PowerShell in this folder and run:
+### First time
+
+**1. Install the packages.** Open PowerShell in this folder (the one with `app.py`) and run:
 
 ```powershell
 py -m venv .venv
@@ -73,22 +75,49 @@ copy .env.example .env
 notepad .env
 ```
 
-In Notepad, write your MySQL password after `MYSQL_PASSWORD=` and save. Then run:
+**2. Enter your MySQL password.** In Notepad, type your MySQL root password right after `MYSQL_PASSWORD=`, then save and close. It is the same password you use in MySQL Workbench.
+
+**3. Create the databases:**
 
 ```powershell
 .venv\Scripts\python init_db.py
+```
+
+| Message | Meaning |
+|---|---|
+| `Both databases are ready.` | It worked. |
+| `Already exists: ...` | `game_store` is already there, for example from Phase 2. Nothing was changed. See "Start again with clean data" below. |
+| `MySQL problem: ... Access denied` | The password in `.env` is wrong. |
+| `MySQL problem: ... Can't connect` | MySQL is not running, or the host or port in `.env` is wrong. |
+| `MongoDB problem: ...` | MongoDB is not running. |
+
+**4. Start the app:**
+
+```powershell
 .venv\Scripts\python app.py
 ```
 
-Open http://127.0.0.1:5000 in a browser. Press Ctrl+C in PowerShell to stop the app.
+Open http://127.0.0.1:5000 in a browser. Keep the PowerShell window open while you use the app, and press Ctrl+C in it to stop.
 
-**If `init_db.py` says a database already exists,** for example from Phase 2, it changes nothing. To delete `game_store` from both MySQL and MongoDB and build them again, run:
+### Next time
+
+Open PowerShell in this folder and run only step 4.
+
+### Start again with clean data
+
+This **deletes** `game_store` from both MySQL and MongoDB, then builds both again with the sample data:
 
 ```powershell
 .venv\Scripts\python init_db.py --reset
 ```
 
-To run the automated tests, which use separate databases called `game_store_test`:
+### See the reviews in MongoDB
+
+Open MongoDB Compass, connect to `mongodb://127.0.0.1:27017`, then open `game_store` > `reviews`.
+
+### Run the automated tests
+
+The tests use separate databases called `game_store_test`:
 
 ```powershell
 .venv\Scripts\python -m unittest -v
