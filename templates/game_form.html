@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} game{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if editing else 'Add' }} game</h1>
+{% include "_errors.html" %}
+<form class="panel" method="post">
+  <label>Game ID *
+    <input name="game_id" inputmode="numeric" value="{{ form.game_id }}" {% if editing %}readonly{% endif %}>
+    <small>{{ 'The ID cannot be changed.' if editing else 'The Steam App ID of the game.' }}</small>
+  </label>
+  <label>Title *
+    <input name="title" value="{{ form.title }}">
+  </label>
+  <label>Genre
+    <input name="genre" list="genres" value="{{ form.genre or '' }}">
+    <datalist id="genres">{% for g in genres %}<option value="{{ g }}">{% endfor %}</datalist>
+  </label>
+  <label>Developer *
+    <select name="developer_id">
+      <option value="">Choose a developer</option>
+      {% for d in developers %}
+      <option value="{{ d.developer_id }}" {% if d.developer_id|string == form.developer_id|string %}selected{% endif %}>{{ d.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Price in USD *
+    <input name="price" inputmode="decimal" value="{{ form.price }}">
+    <small>Use 0 for a free game.</small>
+  </label>
+  <label>Monthly players
+    <input name="monthly_player_count" inputmode="numeric" value="{{ form.monthly_player_count if form.monthly_player_count is not none else '' }}">
+    <small>Leave empty if unknown.</small>
+  </label>
+  <div class="actions wide">
+    <a class="button quiet" href="{{ url_for('games') }}">Cancel</a>
+    <button class="button">Save game</button>
+  </div>
+</form>
+{% endblock %}

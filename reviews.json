@@ -1,0 +1,17 @@
+[
+  {"game_id": 268910, "customer_id": 1, "rating": 5, "text": "Every boss looks like a 1930s cartoon. Hard, but I always knew why I lost.", "tags": ["hard", "great art", "co-op"], "created_at": "2026-09-03T18:20:00"},
+  {"game_id": 268910, "customer_id": 6, "rating": 4, "text": "Beautiful game. Playing with a friend is fun but the screen gets messy.", "tags": ["co-op"], "created_at": "2026-10-11T20:05:00"},
+  {"game_id": 1245620, "customer_id": 1, "rating": 5, "text": "I got lost for three hours and enjoyed all of it.", "tags": ["exploration", "hard"], "created_at": "2026-09-14T22:41:00"},
+  {"game_id": 1245620, "customer_id": 7, "rating": 4, "text": "The world is amazing. Some late bosses feel unfair.", "tags": ["hard"], "created_at": "2026-11-02T16:10:00"},
+  {"game_id": 1091500, "customer_id": 2, "rating": 4, "text": "Night City is worth the price alone. A few bugs left, nothing serious.", "tags": ["story", "open world"], "created_at": "2026-10-01T12:30:00"},
+  {"game_id": 292030, "customer_id": 8, "rating": 5, "text": "Even the small side quests have proper stories.", "tags": ["story", "open world", "long"], "created_at": "2026-09-27T19:00:00"},
+  {"game_id": 1229490, "customer_id": 3, "rating": 5, "text": "Very fast. My hands hurt and I want to play again.", "tags": ["fast"], "created_at": "2026-10-19T23:15:00"},
+  {"game_id": 632360, "customer_id": 3, "rating": 4, "text": "One more run always turns into five more runs.", "tags": ["co-op", "replayable"], "created_at": "2026-10-22T21:47:00"},
+  {"game_id": 1903340, "customer_id": 5, "rating": 5, "text": "Wonderful music, and the dodge timing keeps turn-based fights exciting.", "tags": ["story", "soundtrack"], "created_at": "2026-11-08T17:25:00"},
+  {"game_id": 2622380, "customer_id": 4, "rating": 3, "text": "Great with two friends, frustrating with strangers.", "tags": ["co-op", "hard"], "created_at": "2026-11-12T13:55:00"},
+  {"game_id": 1422450, "customer_id": 4, "rating": 4, "text": "Confusing for the first ten matches, then I could not stop.", "tags": ["free", "competitive"], "created_at": "2026-11-20T15:35:00"},
+  {"game_id": 2651280, "customer_id": 7, "rating": 2, "text": "Swinging is fun, but it kept crashing on my computer.", "tags": ["performance"], "created_at": "2026-11-21T10:05:00"},
+  {"game_id": 730, "customer_id": 6, "rating": 3, "text": "The shooting is excellent. I meet too many cheaters.", "tags": ["competitive", "free"], "created_at": "2026-11-25T20:50:00"},
+  {"game_id": 2767030, "customer_id": 2, "rating": 4, "text": "Team-up abilities make it feel different from other hero shooters.", "tags": ["free", "competitive"], "created_at": "2026-12-01T18:40:00"},
+  {"game_id": 578080, "customer_id": 5, "rating": 1, "text": "Ten minutes of looting, then I lose to someone I never saw.", "tags": [], "created_at": "2026-12-05T21:30:00"}
+]

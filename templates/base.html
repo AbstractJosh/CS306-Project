@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Game Store Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside>
+    <p class="brand">Game Store <span>Admin</span></p>
+    <nav aria-label="Main">
+      <a href="{{ url_for('games') }}" {% if request.path.startswith('/games') %}aria-current="page"{% endif %}>Games</a>
+      <a href="{{ url_for('reviews') }}" {% if request.path.startswith('/reviews') %}aria-current="page"{% endif %}>Reviews</a>
+    </nav>
+  </aside>
+
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="message {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="post">
+      <h2 id="delete-title">Delete this record?</h2>
+      <p>You are about to delete <strong id="delete-name"></strong>. This cannot be undone.</p>
+      <div class="actions">
+        <button type="button" class="button quiet" id="delete-cancel">Cancel</button>
+        <button class="button danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    // Every delete button opens the same dialog. Only the dialog's form deletes.
+    const dialog = document.getElementById("delete-dialog");
+    document.querySelectorAll("[data-delete]").forEach(button => {
+      button.addEventListener("click", () => {
+        dialog.querySelector("form").action = button.dataset.delete;
+        document.getElementById("delete-name").textContent = button.dataset.name;
+        dialog.showModal();
+      });
+    });
+    document.getElementById("delete-cancel").addEventListener("click", () => dialog.close());
+  </script>
+</body>
+</html>

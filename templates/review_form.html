@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} review{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if editing else 'Add' }} review</h1>
+{% include "_errors.html" %}
+<form class="panel" method="post">
+  <label>Game *
+    <select name="game_id">
+      <option value="">Choose a game</option>
+      {% for id, title in titles.items() %}<option value="{{ id }}" {% if id|string == form.game_id|string %}selected{% endif %}>{{ title }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Customer *
+    <select name="customer_id">
+      <option value="">Choose a customer</option>
+      {% for id, name in customers.items() %}<option value="{{ id }}" {% if id|string == form.customer_id|string %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Rating *
+    <select name="rating">
+      <option value="">Choose a rating</option>
+      {% for n in range(5, 0, -1) %}<option value="{{ n }}" {% if n|string == form.rating|string %}selected{% endif %}>{{ n }} star{{ '' if n == 1 else 's' }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Tags
+    <input name="tags" value="{{ form.tags }}">
+    <small>Separate tags with commas, for example: co-op, hard</small>
+  </label>
+  <label class="wide">Review *
+    <textarea name="text">{{ form.text }}</textarea>
+    <small>At most 1000 characters.</small>
+  </label>
+  <div class="actions wide">
+    <a class="button quiet" href="{{ url_for('reviews') }}">Cancel</a>
+    <button class="button">Save review</button>
+  </div>
+</form>
+{% endblock %}
