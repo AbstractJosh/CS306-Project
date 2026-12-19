@@ -1,6 +1,6 @@
--- Sample data. Developers and games come from Phase 2. Customers and purchases are made up.
--- game_id = Steam App ID, price = Steam US list price (USD)
--- monthly_player_count = peak concurrent players over the last 30 days (SteamDB, 1 Nov 2026)
+-- sample data, developers and games from phase 2, customers and purchases made up
+-- game_id = steam app id, price = steam us price (usd)
+-- monthly_player_count = 30 day peak players (steamdb, 1 nov 2026)
 
 INSERT INTO Developer (developer_id, name, country, founding_year) VALUES
 (1,  'Valve',                        'USA',         1996),

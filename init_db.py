@@ -1,8 +1,6 @@
-"""Create both databases and fill them with sample data.
-
-python init_db.py           first setup, stops if a database already exists
-python init_db.py --reset   delete both databases and build them again
-"""
+# creates both databases with sample data
+# python init_db.py           first setup, stops if database exists
+# python init_db.py --reset   deletes and rebuilds both
 import json
 import sys
 from datetime import datetime
@@ -16,8 +14,9 @@ import db
 HERE = Path(__file__).parent
 
 
+# runs statements in sql file one by one
 def run_sql_file(cursor, path):
-    # Remove comment lines first, then run the statements one by one.
+    # removes comment lines, then splits statements on ;
     lines = path.read_text(encoding="utf-8").splitlines()
     sql = "\n".join(line for line in lines if not line.startswith("--"))
     for statement in sql.split(";"):
@@ -25,6 +24,7 @@ def run_sql_file(cursor, path):
             cursor.execute(statement)
 
 
+# creates and fills both databases, stops if they exist unless reset is true
 def init(reset=False):
     conn = db.mysql_conn(database=None)
     cursor = conn.cursor()
@@ -53,7 +53,7 @@ def init(reset=False):
     db.mongo.drop_database(db.MONGO_DB)
     documents = json.loads((HERE / "reviews.json").read_text(encoding="utf-8"))
     for document in documents:
-        # JSON has no date type, so turn the text into a real date for MongoDB.
+        # json has no date type, so converts text to date
         document["created_at"] = datetime.fromisoformat(document["created_at"])
     db.reviews().insert_many(documents)
 

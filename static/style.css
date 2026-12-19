@@ -1,7 +1,6 @@
-/* Look taken from the DataTableDesign component: flat, square corners,
-   2px rules, Archivo, navy accent. Red is only for delete and errors. */
+/* style from datatabledesign component */
 
-/* Archivo is under the SIL Open Font License, see fonts/OFL.txt. */
+/* archivo font, license in fonts/OFL.txt */
 @font-face {
   font-family: "Archivo";
   font-weight: 400 800;
@@ -145,7 +144,7 @@ td strong { font-weight: 700; }
 .empty.failed strong { color: var(--danger); }
 .foot-link { margin-top: 18px; }
 
-/* add and edit forms, drawn like the table's detail panes */
+/* add and edit forms */
 .panel {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
   margin-top: 18px; border: 1px solid var(--n300); background: var(--n300);

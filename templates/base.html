@@ -39,7 +39,7 @@
     </form>
   </dialog>
   <script>
-    // Every delete button opens the same dialog. Only the dialog's form deletes.
+    // opens delete dialog for clicked record, only dialog form deletes
     const dialog = document.getElementById("delete-dialog");
     document.querySelectorAll("[data-delete]").forEach(button => {
       button.addEventListener("click", () => {

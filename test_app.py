@@ -1,6 +1,5 @@
-"""Tests for the app. They use separate databases called game_store_test.
-Run with: python -m unittest -v
-"""
+# tests app on separate game_store_test databases
+# run: python -m unittest -v
 import os
 import subprocess
 import sys
@@ -8,7 +7,7 @@ import unittest
 from datetime import datetime
 from unittest.mock import patch
 
-# Must be set before db is imported, so the real game_store is never touched.
+# set before importing db, so real game_store is never touched
 os.environ["MYSQL_DB"] = "game_store_test"
 os.environ["MONGO_DB"] = "game_store_test"
 
@@ -22,9 +21,10 @@ GAME = {"game_id": "999", "title": "Test Game", "genre": "Puzzle", "price": "9.9
         "monthly_player_count": "", "developer_id": "1"}
 REVIEW = {"game_id": "730", "customer_id": "1", "rating": "4", "text": "Test review",
           "tags": "co-op, hard"}
-PURCHASED_ID = 570940  # has a purchase but no reviews
+PURCHASED_ID = 570940  # has purchase, no reviews
 
 
+# runs select query, returns rows
 def rows(sql, params=()):
     conn = db.mysql_conn()
     cur = conn.cursor(dictionary=True)
@@ -34,10 +34,12 @@ def rows(sql, params=()):
     return result
 
 
+# counts rows in table
 def count(table):
     return rows(f"SELECT COUNT(*) AS n FROM {table}")[0]["n"]
 
 
+# finds game by id, none if missing
 def game(game_id):
     found = rows("SELECT * FROM Game WHERE game_id = %s", (game_id,))
     return found[0] if found else None
@@ -46,6 +48,7 @@ def game(game_id):
 unittest.addModuleCleanup(db.mongo.close)
 
 
+# tests sample data and setup
 class DatabaseTest(unittest.TestCase):
     def setUp(self):
         init_db.init(reset=True)
@@ -89,6 +92,7 @@ class DatabaseTest(unittest.TestCase):
                 self.assertNotIn("Traceback", result.stderr)
 
 
+# resets test databases before each test, sends requests to app
 class PageTest(unittest.TestCase):
     def setUp(self):
         init_db.init(reset=True)
@@ -101,6 +105,7 @@ class PageTest(unittest.TestCase):
         return self.client.post(url, data=form, follow_redirects=True).get_data(as_text=True)
 
 
+# tests create, read, update, delete and errors on games page
 class GamesTest(PageTest):
     def test_home_shows_games(self):
         self.assertIn("Counter-Strike 2", self.get("/"))
@@ -165,6 +170,7 @@ class GamesTest(PageTest):
         self.assertIn("MySQL", response.get_data(as_text=True))
 
 
+# tests create, read, update, delete and errors on reviews page
 class ReviewsTest(PageTest):
     def test_review_create_update_delete(self):
         self.assertIn("was added", self.post("/reviews/new", REVIEW))
@@ -190,7 +196,7 @@ class ReviewsTest(PageTest):
         self.assertNotIn("1930s cartoon", self.get("/reviews?rating=3"))
         self.assertIn("1930s cartoon", self.get("/reviews?q=CARTOON"))
         self.assertNotIn("cheaters", self.get("/reviews?q=CARTOON"))
-        self.assertIn("swinging is fun", self.get("/reviews?q=performance").lower())  # a tag
+        self.assertIn("swinging is fun", self.get("/reviews?q=performance").lower())  # matches tag
 
     def test_review_search_is_literal(self):
         self.post("/reviews/new", {**REVIEW, "text": "fun (mostly)"})
@@ -208,7 +214,7 @@ class ReviewsTest(PageTest):
         self.assertEqual(db.reviews().count_documents({}), before)
 
     def test_review_line_breaks_count_once(self):
-        # Browsers send every line break as two characters, \r\n.
+        # browser line breaks, \r\n
         self.assertIn("was added", self.post("/reviews/new", {**REVIEW, "text": "a" * 989 + "\r\n" * 10 + "b"}))
         self.assertIsNotNone(db.reviews().find_one({"text": "a" * 989 + "\n" * 10 + "b"}))
 

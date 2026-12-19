@@ -1,7 +1,6 @@
--- Game store tables, same CREATE TABLE statements as Phase 2.
--- init_db.py creates the database itself and then runs this file.
+-- creates tables, same as phase 2, run by init_db.py
 
--- Entity: Developer
+-- developer
 CREATE TABLE Developer (
     developer_id   INT PRIMARY KEY,
     name           VARCHAR(100) NOT NULL,
@@ -9,7 +8,7 @@ CREATE TABLE Developer (
     founding_year  INT
 );
 
--- Entity: Customer (email is a candidate key)
+-- customer, email is candidate key
 CREATE TABLE Customer (
     customer_id  INT PRIMARY KEY,
     name         VARCHAR(100) NOT NULL,
@@ -17,9 +16,8 @@ CREATE TABLE Customer (
     country      VARCHAR(50)
 );
 
--- Entity: Game
--- 1:N "develops" (Developer 1 - N Game), Game has total participation
---   -> developer_id foreign key, NOT NULL
+-- game
+-- 1:n develops, every game needs one developer, so developer_id is not null
 CREATE TABLE Game (
     game_id               INT PRIMARY KEY,
     title                 VARCHAR(100) NOT NULL,
@@ -30,11 +28,8 @@ CREATE TABLE Game (
     FOREIGN KEY (developer_id) REFERENCES Developer(developer_id)
 );
 
--- Entity: Purchase
--- 1:N "makes" (Customer 1 - N Purchase), Purchase has total participation
---   -> customer_id foreign key, NOT NULL
--- 1:N "for" (Game 1 - N Purchase), Purchase has total participation
---   -> game_id foreign key, NOT NULL
+-- purchase
+-- 1:n makes (customer) and 1:n for (game), every purchase needs both, so both ids are not null
 CREATE TABLE Purchase (
     purchase_id    INT PRIMARY KEY,
     total_price    DECIMAL(6,2) NOT NULL,
