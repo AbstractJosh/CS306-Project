@@ -48,6 +48,7 @@ A game that has purchases cannot be deleted either. MySQL blocks that itself, th
 - **MySQL access:** `mysql-connector-python`, using SQL queries with parameters
 - **MongoDB access:** PyMongo
 - **Interface:** HTML templates (Jinja), CSS, and a few lines of JavaScript for the delete dialog
+- **Visual style:** colours, type and layout follow the [DataTableDesign](https://github.com/AbstractJosh/DataTableDesign) component
 
 | File | Purpose |
 |---|---|
@@ -125,21 +126,23 @@ The tests use separate databases called `game_store_test`:
 
 ## Testing
 
-These screenshots show one review going through every operation. After each change, the document was also read directly from MongoDB.
+These screenshots show one review going through every operation. After each change, the same document is shown in MongoDB Compass, found by its `_id`.
 
 **Insert a new record.** The new review appears at the top of the list.
 
 ![Insert](screenshots/2_insert.png)
 
-```
-{'_id': ObjectId('6b23e9852a27367aa5848f44'), 'game_id': 1422450, 'customer_id': 6, 'rating': 4,
- 'text': 'Screenshot test review.', 'tags': ['free', 'teamwork'],
- 'created_at': datetime.datetime(2026, 12, 17, 13, 54, 13, 241000)}
-```
+The new document in MongoDB:
+
+![Insert in MongoDB](screenshots/2_insert_mongodb.png)
 
 **Retrieve records.** All reviews, with the game and customer names from MySQL.
 
 ![Retrieve](screenshots/1_retrieve.png)
+
+The same collection in MongoDB, with 15 documents:
+
+![Retrieve in MongoDB](screenshots/1_retrieve_mongodb.png)
 
 **Search and filter.** Reviews that contain "co-op" and have 4 stars.
 
@@ -149,16 +152,18 @@ These screenshots show one review going through every operation. After each chan
 
 ![Update](screenshots/4_update.png)
 
-```
-{'_id': ObjectId('6b23e9852a27367aa5848f44'), 'game_id': 1422450, 'customer_id': 6, 'rating': 2,
- 'text': 'Screenshot test review, edited.', 'tags': ['free', 'teamwork'],
- 'created_at': datetime.datetime(2026, 12, 17, 13, 54, 13, 241000)}
-```
+The same document in MongoDB, with the new rating and text:
 
-**Delete a record.** The app asks first, then deletes. Afterwards MongoDB has 0 documents with this `_id`.
+![Update in MongoDB](screenshots/4_update_mongodb.png)
+
+**Delete a record.** The app asks first, then deletes.
 
 ![Delete confirmation](screenshots/5a_delete_confirm.png)
 ![Deleted](screenshots/5b_delete.png)
+
+MongoDB no longer has a document with this `_id`:
+
+![Delete in MongoDB](screenshots/5c_delete_mongodb.png)
 
 **Submit invalid input.** Nothing is saved and the form lists the errors.
 
@@ -179,7 +184,3 @@ Ulukan Keskin is the only member of Group 69 and is responsible for both pages (
 ## Sample data
 
 Game and developer details were collected from Steam, SteamDB and the web in Phase 2. The customers, purchases and reviews are made up.
-
-## AI usage
-
-This part was made with Claude Code (Anthropic, model Claude Opus 5.5). The AI wrote the code, the interface, the sample customers, purchases and reviews, the tests and this README, and took the screenshots. Ulukan Keskin approved the design and the plan before the AI built it.

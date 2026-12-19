@@ -1,25 +1,20 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Reviews{% endblock %}
+{% block kicker %}MongoDB{% endblock %}
+{% block stats %}
+<div class="stat"><span class="micro">Matching</span><strong>{{ reviews|length }}</strong></div>
+{% endblock %}
 {% block content %}
-<header class="page-head">
-  <div>
-    <h1>Reviews</h1>
-    <p class="muted">Customer reviews, saved in MongoDB</p>
-  </div>
-  <a class="button" href="{{ url_for('new_review') }}">Add review</a>
-</header>
-
-<form class="filters" method="get">
-  <label class="grow">Search
-    <input type="search" name="q" value="{{ q }}" placeholder="Review text or tag">
-  </label>
-  <label>Game
+<form class="toolbar" method="get">
+  <input class="search" type="search" name="q" value="{{ q }}" placeholder="Search review text or tag" aria-label="Search review text or tag">
+  <label class="pick"><span class="micro">Game</span>
     <select name="game_id">
       <option value="">All games</option>
       {% for id, title in titles.items() %}<option value="{{ id }}" {% if id == game_id %}selected{% endif %}>{{ title }}</option>{% endfor %}
     </select>
   </label>
-  <label>Rating
+  <label class="pick"><span class="micro">Rating</span>
     <select name="rating">
       <option value="">Any rating</option>
       {% for n in range(5, 0, -1) %}<option value="{{ n }}" {% if n == rating %}selected{% endif %}>{{ n }} star{{ '' if n == 1 else 's' }}</option>{% endfor %}
@@ -27,14 +22,21 @@
   </label>
   <button class="button">Search</button>
   <a class="button quiet" href="{{ url_for('reviews') }}">Clear</a>
+  <a class="add" href="{{ url_for('new_review') }}" title="Add review" aria-label="Add review">{{ icon("plus", 18, 4) }}</a>
 </form>
 
-<p class="muted">{{ reviews|length }} review{{ '' if reviews|length == 1 else 's' }}, newest first</p>
 {% if reviews %}
 <div class="table-wrap">
   <table>
     <thead>
-      <tr><th>Game</th><th>Customer</th><th>Rating</th><th>Review</th><th>Date</th><th>Actions</th></tr>
+      <tr>
+        <th style="width: 210px">Game</th>
+        <th style="width: 160px">Customer</th>
+        <th style="width: 120px">Rating</th>
+        <th style="width: 500px">Review</th>
+        <th style="width: 140px">Date</th>
+        <th class="action">Action</th>
+      </tr>
     </thead>
     <tbody>
       {% for review in reviews %}
@@ -43,20 +45,21 @@
       <tr>
         <td><strong>{{ title }}</strong></td>
         <td>{{ customer }}</td>
-        <td><span class="stars" role="img" aria-label="{{ review.rating }} out of 5">{{ "★" * review.rating }}{{ "☆" * (5 - review.rating) }}</span></td>
+        <td><span class="pill {{ 'good' if review.rating > 3 else 'bad' if review.rating < 3 }}">{{ review.rating }} star{{ '' if review.rating == 1 else 's' }}</span></td>
         <td><div class="review-text">{{ review.text }}</div>
-          {% for tag in review.tags %}<span class="badge">{{ tag }}</span> {% endfor %}</td>
-        <td class="nowrap">{{ review.created_at.strftime("%d %b %Y") }}</td>
-        <td class="row-actions">
-          <a class="button small quiet" href="{{ url_for('edit_review', review_id=review._id) }}" aria-label="Edit {{ customer }}'s review of {{ title }}">Edit</a>
-          <button type="button" class="button small danger" data-delete="{{ url_for('delete_review', review_id=review._id) }}" data-name="{{ customer }}'s review of {{ title }}" aria-label="Delete {{ customer }}'s review of {{ title }}">Delete</button>
-        </td>
+          {% if review.tags %}<div class="tags">{% for tag in review.tags %}<span class="pill">{{ tag }}</span> {% endfor %}</div>{% endif %}</td>
+        <td>{{ review.created_at.strftime("%d %B, %Y") }}</td>
+        <td class="action"><div class="row-actions">
+          <a class="icon-button" href="{{ url_for('edit_review', review_id=review._id) }}" title="Edit" aria-label="Edit {{ customer }}'s review of {{ title }}">{{ icon("pencil") }}</a>
+          <button type="button" class="icon-button danger" data-delete="{{ url_for('delete_review', review_id=review._id) }}" data-name="{{ customer }}'s review of {{ title }}" title="Delete" aria-label="Delete {{ customer }}'s review of {{ title }}">{{ icon("trash") }}</button>
+        </div></td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
 {% else %}
-<p class="empty">No reviews match this search.</p>
+<div class="empty"><strong>No reviews match this search.</strong></div>
 {% endif %}
+<p class="foot">Showing <strong>{{ reviews|length }}</strong> review{{ '' if reviews|length == 1 else 's' }}, newest first</p>
 {% endblock %}

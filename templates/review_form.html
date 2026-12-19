@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Edit' if editing else 'Add' }} review{% endblock %}
+{% block kicker %}MongoDB{% endblock %}
 {% block content %}
-<h1>{{ 'Edit' if editing else 'Add' }} review</h1>
 {% include "_errors.html" %}
 <form class="panel" method="post">
   <label>Game *
